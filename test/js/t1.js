@@ -7,7 +7,9 @@ async function t1() {
     const e2 = cds.model.definitions['ao.test.t_asset']
     
     //let s1 = SELECT.from(e1).stream()
-    let t1 = await INSERT(SELECT.from(e1).stream()).into(e2)
+    let s1 = await SELECT.from(e1).stream()
+    let t1 = await INSERT(s1).into(e2)
+    
     console.log('t1 result: ', t1)
 
 }
